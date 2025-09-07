@@ -1,0 +1,12 @@
+meta:
+  name: Get Single Post
+  type: http
+request:
+  method: GET
+  url: https://jsonplaceholder.typicode.com/posts/1
+  headers: {}
+tests:
+  - name: Status is 200
+    assert: response.status === 200
+  - name: id == 1
+    assert: response.body && response.body.id === 1

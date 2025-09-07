@@ -1,0 +1,12 @@
+meta:
+  name: Get All Users
+  type: http
+request:
+  method: GET
+  url: https://jsonplaceholder.typicode.com/users
+  headers: {}
+tests:
+  - name: Status is 200
+    assert: response.status === 200
+  - name: Response is array
+    assert: Array.isArray(response.body) === true

@@ -1,0 +1,19 @@
+meta:
+  name: Create Post
+  type: http
+request:
+  method: POST
+  url: https://jsonplaceholder.typicode.com/posts
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    json:
+      title: "Bruno API Learning"
+      body: "This is a test post using Bruno"
+      userId: 1
+tests:
+  - name: Status is 201
+    assert: response.status === 201
+  - name: title matches
+    assert: response.body && response.body.title === "Bruno API Learning"

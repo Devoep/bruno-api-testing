@@ -1,0 +1,20 @@
+meta:
+  name: Update Post
+  type: http
+request:
+  method: PUT
+  url: https://jsonplaceholder.typicode.com/posts/1
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    json:
+      id: 1
+      title: "Updated by Bruno"
+      body: "Updated body"
+      userId: 1
+tests:
+  - name: Status is 200
+    assert: response.status === 200
+  - name: id remains 1
+    assert: response.body && response.body.id === 1

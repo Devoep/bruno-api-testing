@@ -1,0 +1,10 @@
+meta:
+  name: Delete Post
+  type: http
+request:
+  method: DELETE
+  url: https://jsonplaceholder.typicode.com/posts/1
+  headers: {}
+tests:
+  - name: Status is 200 or 204
+    assert: response.status === 200 || response.status === 204

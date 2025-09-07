@@ -1,0 +1,19 @@
+meta:
+  name: Create Todo
+  type: http
+request:
+  method: POST
+  url: https://jsonplaceholder.typicode.com/todos
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    json:
+      title: "Practice Bruno"
+      completed: false
+      userId: 1
+tests:
+  - name: Status is 201
+    assert: response.status === 201
+  - name: title matches
+    assert: response.body && response.body.title === "Practice Bruno"
